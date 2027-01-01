@@ -236,6 +236,9 @@
           . (lambda ()
               (add-hook 'before-save-hook #'eglot-format-buffer nil t))))
   :config
+  ;; turn off on type formatting that annoyingly messes with electric pair mode
+  (add-to-list 'eglot-ignored-server-capabilities
+               :documentOnTypeFormattingProvider)
   (add-to-list 'eglot-server-programs
                '((c++-ts-mode c-ts-mode) . (
                                             "clangd"
